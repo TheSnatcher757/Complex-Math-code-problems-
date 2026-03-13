@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\title{\textbf{LaTeX Sample: Multivariable Calculus and Linear Algebra}}
+\author{Angel Nunez}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. Double Integral Over a Triangular Region}
+
+Let
+$$
+\mathcal{R} = \{(x,y)\in\mathbb{R}^2 : 0 \le y \le x,\; 0 \le x \le 1\}.
+$$
+
+Evaluate
+$$
+I = \iint_{\mathcal{R}} e^{-x^2}\, dA.
+$$
+
+Since the integrand depends only on $x$, we integrate with respect to $y$ first:
+$$
+I = \int_0^1 \int_0^x e^{-x^2}\, dy\, dx
+= \int_0^1 x e^{-x^2}\, dx.
+$$
+
+Now use the substitution
+$$
+u = -x^2, \qquad du = -2x\,dx.
+$$
+
+Then
+$$
+I = -\frac{1}{2}\int_0^{-1} e^u\,du
+= -\frac{1}{2}\left[e^u\right]_0^{-1}
+= \frac{1-e^{-1}}{2}.
+$$
+
+Therefore,
+$$
+\boxed{\iint_{\mathcal{R}} e^{-x^2}\, dA = \frac{1-e^{-1}}{2}}.
+$$
+
+\section*{2. Matrix Computation}
+
+Consider the matrix
+$$
+A =
+\begin{bmatrix}
+2 & 1 \\
+5 & 3
+\end{bmatrix}.
+$$
+
+Its determinant is
+$$
+\det(A) = (2)(3) - (1)(5) = 1.
+$$
+
+Since $\det(A)\neq 0$, the matrix is invertible. Using the $2\times 2$ inverse formula,
+$$
+A^{-1}
+=
+\frac{1}{\det(A)}
+\begin{bmatrix}
+3 & -1 \\
+-5 & 2
+\end{bmatrix}
+=
+\begin{bmatrix}
+3 & -1 \\
+-5 & 2
+\end{bmatrix}.
+$$
+
+A quick verification:
+$$
+A A^{-1}
+=
+\begin{bmatrix}
+2 & 1 \\
+5 & 3
+\end{bmatrix}
+\begin{bmatrix}
+3 & -1 \\
+-5 & 2
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 & 0 \\
+0 & 1
+\end{bmatrix}.
+$$
+
+\section*{3. Small Results Table}
+
+The table below summarizes a few computed quantities.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2in}c}
+\toprule
+Quantity & Value \\
+\midrule
+$\displaystyle \iint_{\mathcal{R}} e^{-x^2}\, dA$ & $\displaystyle \frac{1-e^{-1}}{2}$ \\
+$\det(A)$ & $1$ \\
+$\operatorname{trace}(A)$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{4. Brief Notes}
+
+This sample demonstrates:
+\begin{itemize}[leftmargin=1.5em]
+    \item display math and inline math,
+    \item matrices and determinants,
+    \item boxed final answers,
+    \item structured section formatting,
+    \item and a professionally formatted table.
+\end{itemize}
+
+\end{document}
